@@ -5,5 +5,5 @@
 
 # División del trabajo
 - Carlos Vargas
-- Silvana Echeverry 
+- Silvana Echeverry: Preparación y entendimiento de datos y Naive Bayes
 - David Mora
