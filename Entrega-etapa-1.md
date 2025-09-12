@@ -4,6 +4,6 @@
 - David Mora - 202226269 -Líder de analítica 
 
 # División del trabajo
-- Carlos Vargas
+- Carlos Vargas: Canva de ML y KNN 
 - Silvana Echeverry: Preparación y entendimiento de datos y Naive Bayes
-- David Mora
+- David Mora: Análisis de Palabras clave, exportar datos de prueba y Logistic Regression
