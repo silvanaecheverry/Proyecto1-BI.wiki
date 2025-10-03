@@ -10,11 +10,9 @@ El área bajo la curva ROC alcanzó un valor de 0.99, lo que indica una alta cap
 - F1-Score: 0.95
 - ROC-AUC global: 0.99
 Estos resultados evidencian que Logistic Regression logra un equilibrio entre precisión y recall, maximizando la capacidad de clasificación de manera robusta.
-
 5. Visualización de resultados
 - La matriz de confusión reflejó un bajo nivel de errores de clasificación.
 - Las curvas ROC por clase muestran valores cercanos a 1 en todas las categorías (AUC ≈ 0.997–0.999), confirmando la confiabilidad del modelo en cada una de las clases.
-
 En conclusión, Logistic Regression fue seleccionado como el mejor algoritmo de la Etapa 1 por su alto rendimiento, robustez, baja tendencia al sesgo y facilidad de interpretación, características que lo convierten en la mejor opción para ser reentrenado en la Etapa 2 con datos aumentados.
 
 # Pipeline y Automatización 
