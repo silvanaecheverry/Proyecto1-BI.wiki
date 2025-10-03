@@ -48,7 +48,43 @@ En conclusión, Logistic Regression fue seleccionado como el mejor algoritmo de 
 - La caída de métricas está asociada a la escasez de ejemplos en las clases minoritarias (especialmente clase 1).  
 - Esto justifica la aumentación de datos en la Etapa 2: al generar ejemplos adicionales de las clases con menos representación, se espera mejorar el recall y la robustez del modelo.  
 
+## Comparación de resultados: Etapa 1, Etapa 2 y Modelo con datos imputados
 
+| Métrica        | Etapa 1 – Datos viejos (485 test) | Etapa 2 – Datos nuevos (20 test) | Modelo con datos imputados (509 test) |
+|----------------|-----------------------------------|----------------------------------|---------------------------------------|
+| **Accuracy**   | 0.961                             | 0.900                            | 0.959                                 |
+| **F1-macro**   | 0.956                             | 0.856                            | 0.954                                 |
+| **ROC-AUC**    | 0.997–0.999 por clase (macro ≈0.99) | 0.703 – 1.000 por clase (macro ≈0.91) | 0.996–0.997 por clase (macro ≈0.996) |
+| **Precisión**  | 0.960 (macro)                     | 0.939 (macro)                    | 0.959 (macro)                         |
+| **Recall**     | 0.953 (macro)                     | 0.833 (macro)                    | 0.949 (macro)                         |
+| **Soporte**    | 485                               | 20                               | 509                                   |
+
+
+### Análisis
+
+#### Etapa 1 – Datos viejos
+- El modelo alcanza un rendimiento muy alto: **F1-macro = 0.956**, **Accuracy = 0.961**.  
+- Las curvas ROC fueron prácticamente perfectas (AUC ≈ 1.0).  
+- Limitación: el excelente rendimiento puede estar influenciado por sobreajuste, ya que las métricas en entrenamiento también fueron casi perfectas.
+
+#### Etapa 2 – Datos nuevos (20 test)
+- El rendimiento baja a F1-macro = 0.856 y Accuracy = 0.90.  
+- El bajo tamaño de muestra genera alta variabilidad, especialmente en la clase 1, que tuvo **recall bajo (0.50)**.  
+- El AUC refleja esta inestabilidad: desde 0.703 hasta 1.0 según la clase.  
+- **Conclusión:** el modelo sigue funcionando, pero los resultados son menos confiables por la escasez de ejemplos.
+
+#### Modelo con datos imputados (509 test)
+- Con la integración y aumentación de datos, el modelo recupera estabilidad: F1-macro = 0.954, Accuracy = 0.959, muy cercanos a Etapa 1.  
+- El ROC-AUC macro = 0.996, mostrando que el modelo logra discriminar muy bien entre clases en un conjunto de prueba más amplio.  
+- La matriz de confusión refleja menor sesgo y más consistencia en las tres clases.  
+- **Conclusión:** el reentrenamiento con imputación y aumento de datos permitió consolidar el desempeño, alcanzando resultados robustos y comparables a los de Etapa 1, pero ahora con mayor capacidad de generalización.
+
+---
+
+### Reflexión final
+- El modelo de Etapa 1 parecía ideal, pero podía estar sobreajustado.  
+- En Etapa 2 se evidenció la caída de rendimiento por la falta de representatividad en el set de prueba.  
+- Con el modelo imputado, se logra un balance óptimo: alto rendimiento y robustez frente a más datos, confirmando que la estrategia de aumentación y reentrenamiento mejora la capacidad de generalización del clasificador.
 
 # Pipeline y Automatización 
 
