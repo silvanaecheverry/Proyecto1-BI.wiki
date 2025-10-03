@@ -1,4 +1,10 @@
 # Descripción del modelo analitico
-## Algoritmo seleccionado etapa 1
-## 
+
+# Pipeline y Automatización 
+
+# Aplicación web o móvil 
+
+# Estrategia de Reentranamiento 
+
+# Despligue e integración 
 
