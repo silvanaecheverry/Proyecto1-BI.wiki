@@ -48,7 +48,7 @@ En conclusión, Logistic Regression fue seleccionado como el mejor algoritmo de 
 - La caída de métricas está asociada a la escasez de ejemplos en las clases minoritarias (especialmente clase 1).  
 - Esto justifica la aumentación de datos en la Etapa 2: al generar ejemplos adicionales de las clases con menos representación, se espera mejorar el recall y la robustez del modelo.  
 
-# Justificación 
+
 
 # Pipeline y Automatización 
 
