@@ -87,6 +87,22 @@ En conclusión, Logistic Regression fue seleccionado como el mejor algoritmo de 
 - Con el modelo imputado, se logra un balance óptimo: alto rendimiento y robustez frente a más datos, confirmando que la estrategia de aumentación y reentrenamiento mejora la capacidad de generalización del clasificador.
 
 # Pipeline y Automatización 
+## Explicación de Pipeline 
+En el proceso de construcción del modelo consistió basicamente en encapsular todas las etapas de preparación, vectorización y entrenamiento en un Pipeline de scikit-learn. 
+
+La implementación de este pipeline permite organizar y automatizar el flujo de trabajo de manera reproducible, garantizando que tanto el preprocesamiento como el modelo de clasificación puedan ejecutarse de forma consistente cada vez que se utilicen datos nuevos o aumentados.
+
+El flujo comienza con el preprocesamiento de los textos, cuyo objetivo es asegurar la calidad de la información utilizada para entrenar el modelo. En primer lugar, los textos se transformaron a minúsculas y se eliminaron acentos y caracteres especiales, normalizando así la entrada. Posteriormente, se aplicó un proceso de lematización con la librería spaCy, que reduce cada palabra a su forma base, lo cual ayuda a unificar variaciones morfológicas. A continuación, se realizó la tokenización, que separa los textos en palabras individuales preservando caracteres acentuados y números, y finalmente se aplicó una normalización para eliminar palabras vacías o stopwords en español, es decir, términos de alta frecuencia y bajo contenido semántico como “de”, “que” o “la”. Este conjunto de pasos garantizó que los textos estuvieran limpios, normalizados y con la información lingüística esencial para el aprendizaje automático.
+
+Una vez preprocesados los textos, se procedió a la vectorización mediante TF-IDF, que representa cada documento en forma numérica según la importancia relativa de las palabras. Para evitar ruido en los datos, se configuró el vectorizador con parámetros que descartan palabras demasiado raras (menos de cinco apariciones en el corpus) y términos excesivamente frecuentes (presentes en más del 90% de los documentos). Asimismo, se trabajó con unigramas (palabras individuales) y se aplicó normalización sublineal a la frecuencia, con el fin de que documentos largos no dominen el modelo. Este enfoque permitió obtener representaciones robustas de los textos que capturan la relevancia de los términos en cada clase.
+
+Para la fase de clasificación se optó por utilizar un modelo de Regresión Logística, elegido tras comparar su rendimiento con otros algoritmos durante la primera etapa. Este modelo demostró un mejor equilibrio entre precisión, recall y F1-score, lo que lo hizo el algoritmo más adecuado para el problema planteado. Una de sus principales ventajas es que, además de ofrecer un alto nivel de desempeño en escenarios de clasificación multiclase, permite interpretar de manera más clara el peso que tiene cada palabra en el resultado final. Esto aporta un valor diferencial frente a otros enfoques más complejos, donde el proceso de decisión suele ser menos transparente.
+
+Finalmente, todas estas etapas se integraron en un Pipeline de scikit-learn, que incluye dos pasos principales: el vectorizador TF-IDF y el clasificador de Regresión Logística. Este pipeline fue entrenado sobre los datos aumentados, que incorporan tanto el conjunto inicial como ejemplos generados para mejorar el balance de clases. De esta forma, se logra un proceso automatizado que recibe como entrada directamente el texto limpio y produce como salida la predicción de clase. Entre las principales ventajas de esta implementación se encuentran la automatización del flujo de trabajo, la replicabilidad de los experimentos, la escalabilidad hacia entornos de producción y la facilidad de mantenimiento, dado que cualquier ajuste en el preprocesamiento o en el modelo se realiza de manera centralizada en el pipeline.
+
+En conclusión, el trabajo de la construcción del pipeline consistió en diseñar un proceso completo y robusto que integra el preprocesamiento, la vectorización y la clasificación en un solo flujo reproducible. Gracias a este pipeline, el modelo puede ser entrenado o reentrenado con nuevos datos de manera sencilla, asegurando consistencia en los resultados y facilitando su despliegue futuro en una API o aplicación orientada al usuario final.
+
+## Explicación de la API
 
 # Aplicación web o móvil 
 
